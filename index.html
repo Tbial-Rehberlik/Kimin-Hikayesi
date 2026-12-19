@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kimin Hikâyesi?</title>
-<meta name="claude:search" content="Lise öğrencileri için hikâye formatında on bölümlük bir tarih oyunu. Oyuncu, isimsiz bir hesaptan gelen kısa hikâye kartlarını okur, 'Sen olsan ne yapardın?' kararını verir, gerçekte ne olduğunu öğrenir, hikâyenin sahibini tahmin eder ve değer kartları toplar. Telefon ekranı görünümünde, koyu bordo zeminli interaktif anlatı oyunu; yanında öğretmen için pilot uygulama notları.">
+<meta name="description" content="Lise öğrencileri için hikâye formatında on bölümlük bir tarih oyunu. Oyuncu, isimsiz bir hesaptan gelen kısa hikâye kartlarını okur, 'Sen olsan ne yapardın?' kararını verir, gerçekte ne olduğunu öğrenir, hikâyenin sahibini tahmin eder ve değer kartları toplar. Telefon ekranı görünümünde, koyu bordo zeminli interaktif anlatı oyunu; yanında öğretmen için pilot uygulama notları.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -26,13 +26,14 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline
 <body>
 <style>
 .wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
-.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:24px}
+.top{text-align:center;margin-bottom:20px}
 .top h1{font-size:clamp(32px,5vw,50px);font-weight:800}
-.top p{margin:0;color:var(--mut);max-width:46ch}
-.grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.top p{display:none}
+.grid{display:block;max-width:400px;margin:0 auto}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .phone{width:100%;max-width:400px;margin:0 auto;height:min(760px,86svh);min-height:600px;border-radius:38px;background:#12040a;padding:12px;box-shadow:0 0 0 2px var(--line),0 30px 60px -20px #000}
 #screen{position:relative;height:100%;border-radius:28px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
+@media(max-width:600px){.wrap{padding:0}.top{display:none}.phone{max-width:none;height:100svh;min-height:0;border-radius:0;padding:0;box-shadow:none}#screen{border-radius:0}}
 </style>
 <div class="wrap">
   <header class="top">
@@ -42,44 +43,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline
   <div class="grid">
     <div><div class="phone"><div id="screen" aria-live="polite"></div></div></div>
 
-<style>
-.notes h2{font-size:clamp(22px,2.6vw,28px);margin:6px 0 12px}
-.notes>p{color:var(--mut);margin:0 0 18px;max-width:64ch}
-.flow{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px}
-.flow li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.flow b{display:block}
-.flow span{color:var(--mut);font-size:14px}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;margin-bottom:22px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--mut);font-weight:500}
-tr:last-child td{border-bottom:0}
-td.n{white-space:nowrap;color:var(--acc);font-weight:700}
-.box{border-top:2px solid var(--rose);padding-top:10px;margin-bottom:16px}
-.box h3{font-size:16px;margin-bottom:6px}
-.box p{margin:0;color:var(--mut);font-size:15px}
-@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}}
-</style>
-    <section class="notes" aria-label="Öğretmen notları">
-      <h2>Öğretmen için</h2>
-      <p>On bölümün her biri 3–4 dakika sürer ve aynı beş adımla ilerler. Oyun öğrenci verisi toplamaz; ilerleme yalnızca öğrencinin kendi tarayıcısında tutulur. Pilot ölçüm Google Form üzerinden yapılır.</p>
-      <ol class="flow">
-        <li><b>1. Hikâye</b><span>İsimsiz hesaptan 4 kart: yer ve yıl var, isim yok.</span></li>
-        <li><b>2. Karar anı</b><span>"Sen olsan ne yapardın?" Yanlış cevap yok.</span></li>
-        <li><b>3. Gerçekte ne oldu?</b><span>Şahsiyetin kararı, öğrencinin seçimiyle yan yana.</span></li>
-        <li><b>4. Kimin hikâyesi?</b><span>Dört seçenekli tahmin, ipucu puan düşürür.</span></li>
-        <li><b>5. Profil ve kart</b><span>Neden önemli, değer kartları, bugünkü rol model sorusu.</span></li>
-      </ol>
-      <h2>Bölümler ve test soruları</h2>
-      <p>Pilotta 3–4 bölüm oynatın. Hangi bölümlerin seçileceğine ön taramada en düşük başarının görüldüğü sorulara bakarak karar verin. Oynatılan bölümlere bağlı sorular, 15 maddelik ön test–son teste mutlaka alınmalı.</p>
-      <div class="tw"><table>
-        <thead><tr><th>Bölüm</th><th>Şahsiyet</th><th>Bağlı test soruları</th><th>Değer kartları</th></tr></thead>
-        <tbody id="map"></tbody>
-      </table></div>
-      <div class="box"><h3>Kaçış odasından farkı</h3><p>Bulmaca çözmek yerine karar veriyor; öğrencinin seçimi, şahsiyetin gerçek kararıyla yan yana konuyor.</p></div>
-      <div class="box"><h3>Pilot modu</h3><p>Oyun bağlantısının sonuna <b>#pilot</b> eklenince öğrenci yalnızca Nene Hatun, Çanakkale, Halide Edib ve Şerife Bacı bölümlerini sırayla oynar. Pilot modunda ilerleme kaydedilmez; her açılış temiz başlar. Önerilen ders akışı: ön test (7 dk), dört bölüm (15 dk), son test (7 dk).</p></div>
-      <div class="box"><h3>Koridor bağlantısı</h3><p>Her panoda bir değer kartı ve bu oyunun bağlantısını açan QR kod yer alabilir.</p></div>
-    </section>
+
   </div>
 </div>
 
@@ -274,7 +238,6 @@ let pilot=location.hash==="#pilot";
 const list=()=>pilot?PILOT.map(id=>CH.findIndex(c=>c.id===id)):CH.map((_,k)=>k);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-document.getElementById("map").innerHTML=CH.map((c,k)=>`<tr><td class="n">${k+1}</td><td>${esc(c.name)}<br><span style="color:var(--mut);font-size:13px">${esc(c.era)}</span></td><td>${esc(c.tests)}</td><td>${esc(c.cards.join(", "))}</td></tr>`).join("");
 
 let S={step:"home",ch:0,i:0,pick:null,hint:false,wrong:[],score:0,done:{},cards:[],notes:{}};
 const save=()=>{if(pilot)return;try{localStorage.setItem(KEY,JSON.stringify({score:S.score,done:S.done,cards:S.cards,notes:S.notes}))}catch(e){}};
@@ -319,7 +282,7 @@ function render(){
  if(S.step==="home")return home();
  if(S.step==="story"){
   const bars=c.slides.map((_,k)=>`<i class="${k<=S.i?"on":""}"><b></b></i>`).join("");
-  el.innerHTML=`<div class="scene">${scene(c.scene)}</div><div class="bar">${bars}</div><div class="who"><div class="av">?</div><div><b>gizli_hesap</b><small>${esc(c.era)}</small></div><button class="x" id="close" aria-label="Kapat">×</button></div><div class="story"><p>${esc(c.slides[S.i])}</p></div><div class="tap"><button id="prev" aria-label="Önceki kart"></button><button id="next" aria-label="Sonraki kart"></button></div>`;
+  el.innerHTML=`<div class="scene">${scene(c.scene)}</div><div class="bar">${bars}</div><div class="who"><div class="av">?</div><div><b>gizli_hesap</b><small>${esc(c.era)}</small></div><button class="x" id="close" aria-label="Kapat">×</button></div><div class="story"><p>${esc(c.slides[S.i])}${S.i===0?'<small style="display:block;margin-top:10px;font-size:13px;color:#ffcf3a">Devam etmek için ekrana dokun</small>':""}</p></div><div class="tap"><button id="prev" aria-label="Önceki kart"></button><button id="next" aria-label="Sonraki kart"></button></div>`;
   el.querySelector("#close").onclick=()=>{S.step="home";render()};
   el.querySelector("#prev").onclick=()=>{if(S.i>0){S.i--;render()}};
   el.querySelector("#next").onclick=()=>{if(S.i<c.slides.length-1)S.i++;else S.step="choice";render()};
@@ -363,7 +326,7 @@ document.addEventListener("keydown",e=>{
  if(e.key==="ArrowRight")el.querySelector("#next")?.click();
  if(e.key==="ArrowLeft")el.querySelector("#prev")?.click();
 });
-const start=d=>{load();if(d&&d.step)Object.assign(S,d);render()};
+const start=d=>{load();if(d&&d.step)Object.assign(S,d);if(pilot&&S.step==="home"&&nextCh()!==undefined){openCh(nextCh());return}render()};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
