@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kimin Hikâyesi?</title>
+<meta name="version" content="2.0">
 <meta name="description" content="Lise öğrencileri için hikâye formatında on bölümlük bir tarih oyunu. Oyuncu, isimsiz bir hesaptan gelen kısa hikâye kartlarını okur, 'Sen olsan ne yapardın?' kararını verir, gerçekte ne olduğunu öğrenir, hikâyenin sahibini tahmin eder ve değer kartları toplar. Telefon ekranı görünümünde, koyu bordo zeminli interaktif anlatı oyunu; yanında öğretmen için pilot uygulama notları.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
@@ -98,6 +99,17 @@ textarea{width:100%;min-height:80px;font:16px Inter,sans-serif;color:var(--ink);
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .done{background:var(--acc);color:#2a0b17;border-radius:18px;padding:16px 18px}
 .done b{font:800 18px Unbounded,sans-serif;display:block;margin-bottom:4px}
+a{color:var(--acc);text-underline-offset:3px} .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0}
+.evidence{border:1px solid var(--line);border-radius:18px;padding:14px;background:#ffffff08}
+.evidence summary{cursor:pointer;font-weight:700;color:var(--acc)}
+.evidence p{font-size:14px;margin:10px 0}.evidence ul{padding-left:18px;margin:8px 0;font-size:14px}
+.notice{padding:11px 13px;border-left:3px solid var(--acc);background:#ffcf3a13;border-radius:8px;color:var(--mut);font-size:13px}
+.feedback{color:var(--acc);font-size:14px;margin:0}.storynav{position:absolute;bottom:8px;left:16px;right:16px;z-index:4;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.storynav button{pointer-events:auto;background:#1a050cdd;border:1px solid #ffffff65;border-radius:16px;padding:8px 12px;min-height:44px}.story{padding-bottom:76px}.who .x{z-index:5}
+.source-card{display:grid;gap:7px}.profile-scene{height:130px;overflow:hidden;border-radius:14px;position:relative}.profile-scene svg{width:100%;height:100%}.profile-scene::after{content:"Temsili sahne";position:absolute;bottom:6px;right:8px;background:#1a050cdd;border-radius:5px;padding:2px 6px;font-size:11px}
+.checkline{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut)}.checkline input{width:20px;height:20px;flex:none;accent-color:var(--acc)}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.result-grid .card{padding:12px}.result-grid b{display:block;color:var(--acc);font-size:19px}
+@media(max-width:350px){.pane{padding:16px}.story p{font-size:17px}}
+
 </style>
 
 <script>
@@ -117,10 +129,10 @@ const CH=[
   why:["Semerkant Rasathanesi'nde hazırlattığı yıldız kataloğu (Zîc-i Uluğ Bey) yüzyıllarca kullanıldı.","Öğrencisi Ali Kuşçu bu bilgiyi daha sonra İstanbul'a taşıdı."],
   cards:["Bilgi","Azim"]},
  {id:"fatih",era:"İstanbul, 1453",scene:"sea",
-  slides:["İstanbul önleri, Nisan 1453. 21 yaşındayım ve bu şehri almak için yemin ettim.",
+  slides:["İstanbul önleri, Nisan 1453. Genç bir hükümdarım; şehri fethetmek için kuşatmayı sürdürüyorum.",
    "Bizanslılar Haliç'in girişini kalın bir zincirle kapattı. Gemilerimiz içeri giremiyor.",
-   "Surların deniz tarafı korumasız kalıyor ama ona ulaşmanın yolu yok gibi görünüyor.",
-   "Komutanlarımın bir kısmı kuşatmanın uzun süreceğini, belki de kaldırılması gerektiğini söylüyor."],
+   "Haliç kıyısındaki surlara denizden ulaşmak kuşatma açısından önemli, ancak zincir büyük bir engel.",
+   "Kuşatmanın nasıl sürdürüleceği konusunda farklı görüşler var."],
   q:"Sen onun yerinde olsan ne yapardın?",
   opts:["Kuşatmayı kaldırır, daha güçlü bir orduyla geri dönerdim.","Zinciri kırmak için gemilerle saldırırdım.","Haliç'e başka bir yoldan girmenin yolunu arardım."],
   reveal:"Gemileri yağlanmış kızaklar üzerinde Galata'nın arkasındaki tepelerden karadan yürüttü ve bir gecede Haliç'e indirdi. 29 Mayıs 1453'te İstanbul fethedildi.",
@@ -145,37 +157,37 @@ const CH=[
  {id:"nene",era:"Erzurum, 1877",scene:"snow",
   slides:["Erzurum. Kasım 1877, gece yarısı. Kapımız sertçe çalındı.",
    "Ruslar şehrin hemen dışındaki tabyayı ele geçirmiş. Tabya düşerse şehir de düşer.",
-   "Kardeşim o tabyada savaşıyordu. Az önce şehit düştüğü haberi geldi.",
-   "Evde üç aylık bebeğim uyuyor. Dışarıda kadınlar, yaşlılar, çocuklar ellerinde ne varsa tabyaya koşuyor."],
+   "Şehirde büyük bir kaygı var. İnsanlar savunmaya destek vermek için toplanıyor.",
+   "Evde küçük çocuğum var. Bir yandan ailemi, bir yandan şehrimi düşünüyorum."],
   q:"Sen onun yerinde olsan ne yapardın?",
-  opts:["Bebeğimin yanında kalırdım.","Kardeşimin silahını alıp tabyaya koşardım.","Yaralılara yardım etmek için şehirde kalırdım."],
-  reveal:"Anlatılara göre bebeğini komşularına emanet etti, kardeşinin silahını aldı ve halkla birlikte tabyaya koştu. O gece Erzurum halkı Aziziye Tabyası'nı geri aldı.",
+  opts:["Bebeğimin yanında kalırdım.","Şehrin savunmasına destek olmak için halkla birlikte giderdim.","Yaralılara yardım etmek için şehirde kalırdım."],
+  reveal:"Bu şahsiyet, 93 Harbi sırasında Erzurumlularla birlikte Aziziye Tabyası savunmasına katıldı. Ailesine ilişkin ayrıntılar farklı anlatılarda değişebilir; burada asıl tarihî olgu sivil halkın savunmaya katılmasıdır.",
   guess:["Kara Fatma","Nene Hatun","Şerife Bacı","Halide Edib Adıvar"],ans:1,
   hint:"Bu savaş halk arasında “93 Harbi” diye bilinir, çünkü Rumi takvimde 1293 yılına denk gelir.",
-  name:"Nene Hatun",years:"1857–1955",init:"NH",tests:"17, 40",
+  name:"Nene Hatun",years:"Doğum yılı kaynaklarda farklı; ö. 1955",init:"NH",tests:"17, 40",
   why:["1877–1878 Osmanlı-Rus Savaşı'nda (93 Harbi) Aziziye Tabyası savunmasının simgesi oldu.","Vatan savunmasında kadınların ve sivil halkın üstlendiği rolü temsil eder."],
   cards:["Cesaret","Vatan sevgisi"]},
  {id:"canakkale",era:"Arıburnu, 1915",scene:"hills",
-  slides:["Arıburnu, 25 Nisan 1915, sabah. Düşman askerleri gece karaya çıktı ve tepelere doğru tırmanıyor.",
-   "Alayımla birlikte tepeye doğru ilerlerken cepheden geri çekilen askerlerimizle karşılaştım.",
-   "“Cephanemiz bitti” diyorlar. Düşman birkaç yüz metre arkalarında.",
-   "Arkadan gelen alayımın yetişmesi zaman alacak. Bu tepeler düşerse boğaz da düşebilir."],
+  slides:["Arıburnu, 25 Nisan 1915. İtilaf kuvvetlerinin Gelibolu Yarımadası’na çıkarması başladı.",
+   "19. Tümen’in komutanıyım. Bölgedeki savunmanın nasıl sürdürüleceği konusunda karar vermem gerekiyor.",
+   "Cephede birliklerin durumu güçleşiyor. Zamanında karar vermek çok önemli.",
+   "Gelibolu savunmasının başarısı, Boğaz’ın güvenliği için büyük önem taşıyor."],
   q:"Sen onun yerinde olsan ne yapardın?",
   opts:["Askerlerle birlikte geri çekilir, daha iyi bir mevzide beklerdim.","Takviye gelene kadar düşmanı bir şekilde durdurmaya çalışırdım.","Komutanlarımdan emir gelmesini beklerdim."],
-  reveal:"Geri çekilen askerlere “Cephaneniz yoksa süngünüz var” diyerek süngü taktırdı ve yere yatırdı; düşman da durup yere yattı. Bu sırada yetişen 57. Alay'a “Ben size taarruzu emretmiyorum, ölmeyi emrediyorum” diyerek saldırı emri verdi. Alayın neredeyse tamamı şehit oldu ama düşmanın tepelere çıkması engellendi.",
+  reveal:"19. Tümen’in komutanı olarak inisiyatif aldı ve 57. Alay’ın da katıldığı savunmayı yönetti. Alay ağır kayıplar vermesine rağmen Çanakkale Muharebeleri boyunca görevini sürdürdü. Bu müdahale, Arıburnu savunmasında önemli rol oynadı.",
   guess:["Enver Paşa","Mustafa Kemal","Kâzım Karabekir","Halil Paşa"],ans:1,
   hint:"O sırada yarbaydı ve 19. Tümen'e komuta ediyordu.",
   name:"Mustafa Kemal (Atatürk)",years:"1881–1938",init:"MK",tests:"21",
-  why:["25 Nisan 1915'te Arıburnu'nda düşmanın tepelere çıkmasını engelledi.","57. Alay'ın fedakârlığının anısına Türk Silahlı Kuvvetleri'nde bugün 57 numaralı bir alay bulunmaz."],
+  why:["25 Nisan 1915'te Arıburnu'nda düşmanın tepelere çıkmasını engelledi.","57. Alay’ın Çanakkale’deki görevi, askerî sorumluluk ve fedakârlık tarihinin önemli örneklerindendir."],
   cards:["Liderlik","Cesaret"]},
  {id:"tahsin",era:"İzmir, 1919",scene:"harbor",
-  slides:["İzmir, 15 Mayıs 1919, sabah. Gazeteciyim; yazılarımla halkı uyarmaya çalışıyorum.",
-   "Limanda yabancı savaş gemileri var. Bugün Yunan askerleri şehre çıkıyor.",
-   "Rıhtımdaki insanların çoğu sessizce bekliyor. Kimse bir şey yapmıyor.",
-   "Cebimde bir tabanca var. Ne yaparsam yapayım, bunun bir bedeli olacak."],
+  slides:["İzmir, 15 Mayıs 1919. Gazeteciyim; işgal karşısında basının ve halkın rolünü düşünüyorum.",
+   "İzmir’in işgali, şehirde büyük bir belirsizlik ve tepki yarattı.",
+   "Halkın işgale vereceği tepki, gelecekteki direniş için önemli olabilir.",
+   "Bir gazeteci olarak bu tarihî olay karşısında nasıl bir tutum alınabileceğini düşünmek gerekiyor."],
   q:"Sen onun yerinde olsan ne yapardın?",
-  opts:["Evime döner, olanları gazetemde yazardım.","İşgale karşı ilk adımı atardım.","Şehirden ayrılıp Anadolu'daki direnişe katılırdım."],
-  reveal:"İşgal kuvvetlerine ilk kurşunu attı ve oracıkta şehit edildi. Bu kurşun, Anadolu'da başlayacak Millî Mücadele'nin simgelerinden biri oldu.",
+  opts:["Evime döner, olanları gazetemde yazardım.","İşgale karşı sivil dayanışmayı desteklerdim.","Şehirden ayrılıp Anadolu'daki direnişe katılırdım."],
+  reveal:"İzmir’in işgali sırasında hayatını kaybeden bu gazeteci, tarihsel bellekte “İlk Kurşun” olayıyla anılır. Olay, işgale karşı direnişin simgelerinden biri olmuştur.",
   guess:["Sütçü İmam","Şahin Bey","Yörük Ali Efe","Hasan Tahsin"],ans:3,
   hint:"Asıl adı Osman Nevres'tir; Hasan Tahsin onun yazılarında kullandığı addır.",
   name:"Hasan Tahsin",years:"1888–1919",init:"HT",tests:"23, 24",
@@ -188,20 +200,20 @@ const CH=[
    "Konuşursam işgal yönetiminin gözüne batacağımı biliyorum. Susarsam içim rahat etmeyecek."],
   q:"Sen onun yerinde olsan ne yapardın?",
   opts:["Konuşmayı başkasına bırakır, kalabalığın arasında dinlerdim.","Kürsüye çıkar, halka seslenirdim.","Duygularımı bir gazete yazısıyla anlatırdım."],
-  reveal:"Kürsüye çıktı ve İzmir'in işgalini protesto eden etkili bir konuşma yaptı. Ertesi yıl Anadolu'ya geçerek Millî Mücadele'ye katıldı; orduda onbaşı olarak göreve başladı ve çavuşluğa yükseldi. Bu yılları daha sonra romanlarında anlattı.",
+  reveal:"Kürsüye çıktı ve İzmir'in işgalini protesto eden etkili bir konuşma yaptı. Ertesi yıl Anadolu'ya geçerek Millî Mücadele'ye katıldı; Millî Mücadele sırasında çeşitli görevler üstlendi; onbaşı ve çavuş unvanlarıyla anıldı. Bu yılları daha sonra romanlarında anlattı.",
   guess:["Kara Fatma","Sabiha Gökçen","Halide Edib Adıvar","Nene Hatun"],ans:2,
   hint:"Ateşten Gömlek romanının yazarıdır.",
-  name:"Halide Edib Adıvar",years:"1884–1964",init:"HE",tests:"28",
+  name:"Halide Edib Adıvar",years:"1882/1884–1964",init:"HE",tests:"28",
   why:["Sultanahmet Mitingi'ndeki konuşmasıyla işgallere karşı halkı harekete geçirenlerden biri oldu.","Millî Mücadele yıllarını Ateşten Gömlek gibi romanlarında anlattı."],
   cards:["Cesaret","Liderlik"]},
  {id:"akif",era:"Ankara, 1921",scene:"dawn",
   slides:["Ankara, 1921. Ülke savaşın ortasında. Meclis bir millî marş için yarışma açmıştı.",
-   "Yüzlerce şiir gönderildi ama hiçbiri beğenilmedi. Şimdi benden de yazmamı istiyorlar.",
+   "Çok sayıda şiir gönderildi; henüz millî marş seçilmedi. Şimdi benden de yazmamı istiyorlar.",
    "Bir sorun var: yarışmanın büyük bir para ödülü var. Vatan için yazılacak bir şiirin karşılığında para almak bana doğru gelmiyor.",
    "Maarif Vekili yine de ısrar ediyor. “Bu şiiri sen yazmalısın” diyor."],
   q:"Sen onun yerinde olsan ne yapardın?",
   opts:["Yazar, ödülü de alırdım. Emeğimin karşılığıdır.","Yarışmanın şartlarına itiraz edip yazmazdım.","Yazar, ama parayı kabul etmezdim."],
-  reveal:"Şiirini yazdı ve Meclis 12 Mart 1921'de onu İstiklal Marşı olarak kabul etti. Ödülü almadı; parayı yoksul kadın ve çocuklara iş öğreten bir hayır kurumuna bağışladı.",
+  reveal:"Şiirini yazdı ve Meclis 12 Mart 1921'de onu İstiklal Marşı olarak kabul etti. Kendisine ayrılan 500 liralık ödülü Dârülmesâi adlı hayır kurumuna bağışladı.",
   guess:["Ziya Gökalp","Namık Kemal","Mehmet Akif Ersoy","Yahya Kemal Beyatlı"],ans:2,
   hint:"Şiirlerini topladığı kitabın adı Safahat'tır.",
   name:"Mehmet Akif Ersoy",years:"1873–1936",init:"MA",tests:"30, 40",
@@ -213,8 +225,8 @@ const CH=[
    "Bir kar fırtınası çıktı. Yanımda bebeğim var, üzerimizdeki örtü ise tek.",
    "Cephane ıslanırsa cephede işe yaramaz. Bebeğim de üşüyor."],
   q:"Sen onun yerinde olsan ne yapardın?",
-  opts:["Kafileyi bırakıp en yakın köye sığınırdım.","Örtüyü bebeğime sarar, cephaneyi kaderine bırakırdım.","Cephaneyi korumanın bir yolunu bulur, yola devam ederdim."],
-  reveal:"Anlatılara göre cephanenin ıslanmaması için üzerini örttü ve fırtınada donarak şehit oldu; bebeği ise sağ kurtuldu. Hikâyesi, Millî Mücadele'de cepheye cephane taşıyan binlerce Anadolu kadınının simgesi oldu.",
+  opts:["Kafileyi bırakıp en yakın köye sığınırdım.","Bebeği sıcak tutmaya çalışır, yardım isterdim.","Cephaneyi korumanın bir yolunu bulur, yola devam ederdim."],
+  reveal:"Yerel anlatılara ve yayımlanan araştırmalara göre cephane taşırken şiddetli kış koşullarında hayatını kaybetti; bebeğinin kurtarıldığı aktarılır. Olayın ayrıntıları kaynaklara göre değişebilir. Hikâyesi, Millî Mücadele'de cepheye cephane taşıyan binlerce Anadolu kadınının simgesi oldu.",
   guess:["Kara Fatma","Halide Edib Adıvar","Nene Hatun","Şerife Bacı"],ans:3,
   hint:"İnebolu'dan Kastamonu üzerinden Ankara'ya uzanan bu yol bugün “İstiklal Yolu” diye anılır.",
   name:"Şerife Bacı",years:"? – 1921",init:"ŞB",tests:"29",
@@ -234,20 +246,34 @@ const CH=[
   why:["Adıyla anılan Arf değişmezi ve Arf halkaları dünya matematiğine katkılarıdır.","Türkiye'de yıllarca matematikçi yetiştirdi, TÜBİTAK'ın kuruluşunda görev aldı."],
   cards:["Bilgi","Azim"]}
 ];
+const EVIDENCE={
+ulug:{fact:"Semerkant’taki gözlem çalışmaları ve Zîc-i Uluğ Bey, dönemin bilimsel birikimini gösterir.",limit:"Saraydaki görüşmeler ve kişisel düşünceler, tarihî koşullara dayanarak kurgulandı.",question:"Bir rasathane hangi bilimsel çalışmalara imkân sağlar?",sources:[["TDV İslâm Ansiklopedisi · Uluğ Bey","https://islamansiklopedisi.org.tr/ulug-bey"]]},
+fatih:{fact:"1453’teki fetih ve sonrasındaki eğitim kurumları tarihî kaynaklarla belgelenir.",limit:"Hikâyedeki kişisel düşünceler ve konuşmalar temsili anlatımdır.",question:"Bir tarihî olayın siyasi ve kültürel sonuçlarını nasıl ayırırsın?",sources:[["TDV İslâm Ansiklopedisi · Fatih Sultan Mehmed","https://islamansiklopedisi.org.tr/fatih-sultan-mehmed"]]},
+piri:{fact:"1513 dünya haritası ve Kitâb-ı Bahriyye haritacılık ve denizcilik tarihi için birincil kaynak niteliğindedir.",limit:"Hikâyedeki karar ve konuşmalar canlandırmadır; doğum yılı yaklaşık olarak bilinir.",question:"Bir haritacı farklı kaynaklar çeliştiğinde ne yapmalı?",sources:[["TDV İslâm Ansiklopedisi · Pîrî Reis","https://islamansiklopedisi.org.tr/piri-reis"]]},
+nene:{fact:"93 Harbi sırasında Aziziye savunmasına katılması, Erzurum İl Kültür ve Turizm Müdürlüğünün anlatımında yer alır.",limit:"Doğum yılı farklı verilir; aileye dair sözlü anlatılar kesin belge gibi sunulmamıştır.",question:"Sivil halkın tarihî olaylardaki rolünü anlamak için hangi kaynaklara bakardın?",sources:[["Erzurum İl Kültür ve Turizm Müdürlüğü · Erzurum’un Değerleri","https://erzurum.ktb.gov.tr/TR-177392/erzurum39un--degerleri.html"]]},
+canakkale:{fact:"19. Tümen ve 57. Alay’ın Çanakkale savunmasındaki rolü tarih araştırmalarıyla belgelenir.",limit:"57. Alay’ın tamamının ya da neredeyse tamamının bir anda şehit olduğu iddiası genellenemez. Birliğin sonradan da görev yaptığı bilinmektedir.",question:"Bir tarihî anlatıyı askerî kayıtlarla karşılaştırmak neden önemlidir?",sources:[["Atatürk Ansiklopedisi · Çanakkale Cephesi’nde Mustafa Kemal","https://ataturkansiklopedisi.gov.tr/detay/4084/%C3%87anakkale-Cephesi%E2%80%99nde-Mustafa-Kemal-%28ATAT%C3%9CRK%29"],["Atatürk Ansiklopedisi · Ahmet Zeki Soydemir","https://www.ataturkansiklopedisi.gov.tr/detay/12517/Ahmet-Zeki-Soydemir-%281883-1954%29"]]},
+tahsin:{fact:"Hasan Tahsin, İzmir’in 15 Mayıs 1919’daki işgali sırasında hayatını kaybetmiş ve ilk kurşun olayıyla anılmıştır.",limit:"Olayın ayrıntılarına ve öncelik iddialarına ilişkin farklı anlatılar bulunabilir; kişisel düşünceler temsildir.",question:"Bir olayın tarihsel bellekte sembole dönüşmesi ne anlama gelir?",sources:[["Atatürk Ansiklopedisi · Hasan Tahsin (Osman Nevres Bey)","https://ataturkansiklopedisi.gov.tr/detay/547/Hasan-Tahsin-%28Osman-Nevres-Bey%29-%281888-1919%29"]]},
+halide:{fact:"23 Mayıs 1919 Sultanahmet Mitingi, işgallere karşı toplumsal tepkinin önemli örneklerinden biridir.",limit:"Atatürk Ansiklopedisi doğum yılını 1882, TDV İslâm Ansiklopedisi 1884 olarak verir. Hikâyedeki iç konuşmalar temsili anlatımdır.",question:"Bir miting konuşması, dönemin toplumsal tepkisini anlamamıza nasıl katkı sağlar?",sources:[["Atatürk Ansiklopedisi · Millî Mücadele’de Mitingler","https://ataturkansiklopedisi.gov.tr/detay/337/Mill%C3%AE-M%C3%BCcadele%E2%80%99de-Mitingler"],["TDV İslâm Ansiklopedisi · Halide Edip Adıvar","https://islamansiklopedisi.org.tr/adivar-halide-edip"],["Atatürk Ansiklopedisi · Halide Edip Adıvar","https://ataturkansiklopedisi.gov.tr/detay/600/Halide-Edip-Ad%C4%B1var-%281882-1964%29"]]},
+akif:{fact:"TBMM, 12 Mart 1921’de İstiklâl Marşı’nı kabul etti; ödül Dârülmesâi’ye bağışlandı.",limit:"Kişisel konuşmalar canlandırmadır. Karar ve tarihî sonuç kaynakla doğrulanabilir.",question:"TBMM tutanakları marşın kabul süreci hakkında hangi bilgileri verebilir?",sources:[["TDV İslâm Ansiklopedisi · İstiklâl Marşı","https://islamansiklopedisi.org.tr/istiklal-marsi"]]},
+serife:{fact:"İnebolu–Kastamonu–Ankara hattı Millî Mücadele’nin ikmalinde önemliydi. Şerife Bacı bu yoldaki kadınların fedakârlığının simgesidir.",limit:"Yaşam öyküsündeki ayrıntılar yerel anlatılara ve sonradan yayımlanan çalışmalara dayanır. Kesin doğum yılı belirtilmemiştir.",question:"Cephe gerisindeki insanların katkıları neden tarih araştırmasına dâhil edilmelidir?",sources:[["Kastamonu Üniversitesi · Millî Mücadelede Cephe Gerisi ve İstiklâl Yolu Gençlik Sempozyumu","https://krtknadmn.karatekin.edu.tr/files/istiklalyolu/2020/kitap/Milli%20M%C3%BCcadelede%20Cephe%20Gerisi%20ve%20%C4%B0stiklal%20Yolu%20Gen%C3%A7lik%20Sempozyumu.pdf#page=517"],["İstiklâl Yolu Kültür Rotası · Şerife Bacı","https://www.kastamonutso.org.tr/wp-content/uploads/2021/12/ISTIKLAL-YOLU-KULTUR-ROTASI-4.pdf#page=38"]]},
+arf:{fact:"Arf değişmezi ve Arf halkaları, Cahit Arf’ın matematik tarihindeki özgün katkılarındandır.",limit:"Yurt dışında kalma veya dönme konusundaki iç düşünceler temsili anlatımdır.",question:"Bilim insanlarının yetiştirdiği öğrenciler bir ülkenin bilim tarihini nasıl etkiler?",sources:[["TÜBİTAK Bilim ve Teknik · Cahit Arf","https://bilimteknik.tubitak.gov.tr/cahit-arf-bolum-1/"]]}
+};
 const ALL=["Cesaret","Vatan sevgisi","Alçakgönüllülük","Bilgi","Azim","Liderlik","Pes etmemek"];
 const KEY="kimin-hikayesi-v1";
 const PILOT=["nene","canakkale","halide","serife"];
 const ENDPOINT="https://script.google.com/macros/s/AKfycbxxBFqU-5i8WqP5EWhYrFWCRyMzXShlOMZoV0728OIy-PW8cW4YffCGqBPG1h9XIr8_/exec";/* Apps Script web uygulaması adresi buraya */
 const PT=[{"n": 17, "q": "Nene Hatun hangi savaşta, hangi tabyanın savunmasına katılarak tanınmıştır?", "o": ["Çanakkale Savaşı – Rumeli Mecidiye Tabyası", "Sakarya Meydan Muharebesi – Haymana", "93 Harbi (1877–1878 Osmanlı-Rus Savaşı) – Erzurum Aziziye Tabyası", "Millî Mücadele – Antep"], "a": 2}, {"n": 21, "q": "Mustafa Kemal'in Çanakkale'de \"Ben size taarruzu emretmiyorum, ölmeyi emrediyorum!\" dediği birlik hangisidir?", "o": ["57. Alay", "Kuva-yi Milliye birlikleri", "Kafkas Ordusu", "Yıldırım Orduları"], "a": 0}, {"n": 28, "q": "İzmir'in işgalini protesto etmek için 1919'da düzenlenen Sultanahmet Mitingi'nde etkili konuşmasıyla halkı direnişe çağıran yazar kimdir?", "o": ["Halide Edib Adıvar", "Mehmet Akif Ersoy", "Ziya Gökalp", "Yahya Kemal Beyatlı"], "a": 0}, {"n": 29, "q": "Şerife Bacı ve onun gibi Anadolu kadınlarının İnebolu–Kastamonu–Ankara yolundaki çabaları Millî Mücadele'ye hangi katkıyı sağlamıştır?", "o": ["Barış antlaşmalarının hazırlanması", "Cephane ve erzakın zor şartlarda cepheye taşınması", "Meclisin açılması", "Yabancı devletlerle ittifak kurulması"], "a": 1}, {"n": 40, "q": "Aşağıdaki şahsiyet–değer eşleştirmelerinden hangisi YANLIŞTIR?", "o": ["Piri Reis – keşfe ve bilgiye duyulan merak", "Nene Hatun – vatan savunmasında cesaret", "Mehmet Akif Ersoy – karşılık beklemeden hizmet", "Mimar Sinan – cephede ordu komutanlığı"], "a": 3}, {"n": 1, "q": "Türk Kara Kuvvetleri'nin kuruluş yılı olarak kabul edilen MÖ 209, hangi hükümdarın tahta çıkış tarihidir?", "o": ["Bilge Kağan", "Attila", "Mete Han", "Alp Arslan"], "a": 2}, {"n": 4, "q": "Devlet yönetimini ve iyi insan olmanın yollarını anlatan Kutadgu Bilig (Mutluluk Veren Bilgi) adlı eserin yazarı kimdir?", "o": ["Ahmed Yesevi", "Yusuf Has Hacib", "Kaşgarlı Mahmud", "Edip Ahmed Yükneki"], "a": 1}, {"n": 12, "q": "Kitab-ı Bahriye adlı denizcilik eserini yazan ve Amerika kıyılarını da gösteren 1513 tarihli dünya haritasını çizen Osmanlı denizcisi kimdir?", "o": ["Barbaros Hayreddin Paşa", "Piri Reis", "Turgut Reis", "Seydi Ali Reis"], "a": 1}, {"n": 14, "q": "Mimar Sinan'ın \"ustalık eserim\" dediği yapı hangisidir?", "o": ["Süleymaniye Camii", "Şehzade Camii", "Sultanahmet Camii", "Selimiye Camii"], "a": 3}, {"n": 18, "q": "1877–1878 Osmanlı-Rus Savaşı'nda Plevne'yi aylarca savunarak \"Gazi\" unvanını alan komutan kimdir?", "o": ["Halil Paşa", "Osman Paşa", "Enver Paşa", "Kâzım Karabekir"], "a": 1}, {"n": 22, "q": "Halil Paşa komutasındaki Osmanlı kuvvetlerinin 1916'da kazandığı Kut'ül Amare zaferi hangi cephede ve kime karşı kazanılmıştır?", "o": ["Kafkas Cephesi – Ruslar", "Kanal Cephesi – İngilizler", "Irak Cephesi – İngilizler", "Galiçya Cephesi – Ruslar"], "a": 2}, {"n": 23, "q": "15 Mayıs 1919'da İzmir'in işgali sırasında işgalcilere ilk kurşunu atan gazeteci kimdir?", "o": ["Şahin Bey", "Yörük Ali Efe", "Sütçü İmam", "Hasan Tahsin"], "a": 3}, {"n": 26, "q": "Antep savunmasında şehit düşen ve bu direnişin simgesi olan kahraman kimdir?", "o": ["Şahin Bey", "Kara Fatma", "Hasan Tahsin", "Seyit Onbaşı"], "a": 0}, {"n": 27, "q": "Millî Mücadele'de kendi milis müfrezesini kurup komuta eden ve cephede savaşan kadın kahraman kimdir?", "o": ["Halide Edib Adıvar", "Kara Fatma", "Nene Hatun", "Sabiha Gökçen"], "a": 1}, {"n": 33, "q": "Büyük Taarruz kapsamında 30 Ağustos 1922'de kazanılan meydan muharebesi hangisidir?", "o": ["Sakarya Meydan Muharebesi", "I. İnönü Muharebesi", "Başkomutanlık Meydan Muharebesi", "Kütahya-Eskişehir Muharebeleri"], "a": 2}];
-const PKEY="kimin-hikayesi-pilot-v1",QKEY="kimin-hikayesi-kuyruk-v1";
-if(location.hash==="#pilot-sifirla"){try{localStorage.removeItem(PKEY);localStorage.removeItem(QKEY)}catch(e){};location.hash="#pilot"}
+const demo=location.hash==="#pilot-deneme" || location.protocol==="file:";
+const PKEY=demo?"kimin-hikayesi-pilot-deneme-v2":"kimin-hikayesi-pilot-v1",QKEY=demo?"kimin-hikayesi-kuyruk-deneme-v2":"kimin-hikayesi-kuyruk-v1";
+if(location.hash==="#pilot-sifirla"){try{localStorage.removeItem(PKEY)}catch(e){};location.hash="#pilot"}
 const newP=()=>({stage:"start",sid:Math.random().toString(36).slice(2,10),rumuz:"",sinif:"",cins:"",ans:{on:[],son:[]},qi:0,t0:0,S:null});
 let P=(()=>{try{return JSON.parse(localStorage.getItem(PKEY)||"null")||newP()}catch(e){return newP()}})();
 const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
 const queue=()=>{try{return JSON.parse(localStorage.getItem(QKEY)||"[]")}catch(e){return []}};
-const flush=()=>{if(!ENDPOINT)return;queue().forEach(item=>{fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(item)}).then(()=>{try{localStorage.setItem(QKEY,JSON.stringify(queue().filter(x=>x.id!==item.id)))}catch(e){}}).catch(()=>{})})};
-const sendTest=st=>{const a=P.ans[st];const ok=a.map((x,i)=>x===PT[i].a?1:0);const item={id:P.sid+"-"+st,sid:P.sid,rumuz:P.rumuz,sinif:P.sinif,cinsiyet:P.cins,asama:st==="on"?"Ön test":"Son test",islenen:ok.slice(0,5).reduce((x,y)=>x+y,0),islenmeyen:ok.slice(5).reduce((x,y)=>x+y,0),toplam:ok.reduce((x,y)=>x+y,0),cevaplar:a.map(x=>x===null?"":"ABCD"[x]),sure:Math.round((Date.now()-P.t0)/1000)};try{const q=queue();q.push(item);localStorage.setItem(QKEY,JSON.stringify(q))}catch(e){};flush()};
-let pilot=location.hash==="#pilot";
+const flush=()=>{if(demo||!ENDPOINT||location.hash!=="#pilot")return;queue().forEach(item=>{fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(item)}).then(()=>{try{localStorage.setItem(QKEY,JSON.stringify(queue().filter(x=>x.id!==item.id)))}catch(e){}}).catch(()=>{})})};
+const sendTest=st=>{const a=P.ans[st];const ok=a.map((x,i)=>x===PT[i].a?1:0);const item={id:P.sid+"-"+st,sid:P.sid,rumuz:P.rumuz,sinif:P.sinif,cinsiyet:P.cins,asama:st==="on"?"Ön test":"Son test",islenen:ok.slice(0,5).reduce((x,y)=>x+y,0),islenmeyen:ok.slice(5).reduce((x,y)=>x+y,0),toplam:ok.reduce((x,y)=>x+y,0),cevaplar:a.map(x=>x===null?"":"ABCD"[x]),sure:Math.round((Date.now()-P.t0)/1000)};if(demo)return;try{const q=queue().filter(x=>x.id!==item.id);q.push(item);localStorage.setItem(QKEY,JSON.stringify(q))}catch(e){};flush()};
+let pilot=["#pilot","#pilot-deneme"].includes(location.hash);
+const corridorIndex=()=>{const m=location.hash.match(/^#hikaye-(\d{2})$/);return m&&+m[1]>=1&&+m[1]<=CH.length?+m[1]-1:null};
 const list=()=>pilot?PILOT.map(id=>CH.findIndex(c=>c.id===id)):CH.map((_,k)=>k);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -282,25 +308,32 @@ function home(){
  const ch=ALL.map(v=>`<span class="chip ${S.cards.includes(v)?"":"off"}">${esc(v)}</span>`).join("");
  const fin=n===L.length?(pilot?`<div class="done"><b>Tamamladın!</b>Dört hikâyenin sahibini buldun. Şimdi öğretmeninin vereceği son testi çöz.</div>`:`<div class="done"><b>Bütün hikâyeleri buldun!</b>${L.length} hikâyenin sahibini buldun ve ${S.cards.length} değer kartını topladın.</div>`):"";
  const head=pilot?`<h2>Pilot uygulama</h2><p class="lead">Dört hikâyeyi yukarıdan aşağıya sırayla oku ve her birinin sahibini bul.</p>`:`<h2>Sana hikâye atanlar</h2><p class="lead">Bir hesaba dokun, hikâyeyi oku ve sahibini bul.</p>`;
- el.innerHTML=`<div class="pane"><div class="score"><span>${n} / ${L.length} hikâye</span><b>${S.score} puan</b></div><div class="prog"><i style="width:${n/L.length*100}%"></i></div>${fin}${head}${eps}<p class="note">Değer koleksiyonun</p><div class="chips">${ch}</div>${n&&!pilot?'<button class="ghost" id="reset">Baştan başla</button>':""}</div>`;
+ el.innerHTML=`<div class="pane"><div class="score"><span>${n} / ${L.length} hikâye</span><b>${S.score} puan</b></div><div class="prog"><i style="width:${n/L.length*100}%"></i></div>${fin}${head}<p class="note">Hikâyeler tarihî kaynaklara dayalı temsili canlandırmalardır.</p>${eps}<p class="note">Değer koleksiyonun</p><div class="chips">${ch}</div>${n&&!pilot?'<button class="ghost" id="reset">Baştan başla</button>':""}${!pilot?'<button class="ghost" id="koridor">Rol Model Koridoru bağlantıları</button><a href="#pilot-deneme" class="note">Veri göndermeyen pilot denemesi</a>':""}</div>`;
  el.querySelectorAll("[data-ep]").forEach(b=>b.onclick=()=>openCh(+b.dataset.ep));
+ const kb=el.querySelector("#koridor");if(kb)kb.onclick=()=>{S.step="corridor";render()};
  const rs=el.querySelector("#reset");
  if(rs)rs.onclick=()=>{if(rs.dataset.ok){S.score=0;S.done={};S.cards=[];S.notes={};save();render()}else{rs.dataset.ok=1;rs.textContent="Emin misin? Tekrar dokun"}};
 }
 
+function demoReport(){
+ const count=(stage,from,to)=>P.ans[stage].slice(from,to).reduce((n,x,i)=>n+(x===PT[from+i].a?1:0),0);
+ return `<div class="evidence"><b>Deneme analizi</b><p>Gerçek katılımcı verisi değildir.</p>${[[0,4,"Doğrudan işlenen 4 soru"],[4,5,"Kısmen ilişkili 1 soru"],[5,15,"İşlenmeyen 10 soru"]].map(([a,b,name])=>`<p>${name}: Ön ${count("on",a,b)}/${b-a} · Son ${count("son",a,b)}/${b-a}</p>`).join("")}</div>`;
+}
 function pilotView(){
  if(P.stage==="start"){
-  el.innerHTML=`<div class="pane"><h2>Kimin Hikâyesi?</h2><p class="lead">Önce 15 soruluk kısa bir test çözeceksin, sonra dört hikâye okuyacaksın, en sonda aynı testi bir kez daha çözeceksin. Bu bir sınav değil; bilmediğin soruyu “Bilmiyorum” ile geçebilirsin.</p>
-  <label for="rz"><b>Rumuz kodun</b></label><input id="rz" class="inp" autocomplete="off" placeholder="Örnek: AY0338" value="${esc(P.rumuz)}"><p class="note">Annenin (veya bir büyüğünün) adının ilk iki harfi + doğduğun ayın iki haneli sayısı + ayakkabı numaran.</p>
+  el.innerHTML=`<div class="pane"><h2>${demo?"Pilot denemesi":"Kimin Hikâyesi?"}</h2>${demo?'<p class="notice">Deneme modu: cevaplar dışarı gönderilmez.</p>':""}<p class="lead">Önce 15 soruluk kısa bir test çözeceksin, sonra dört hikâye okuyacaksın, en sonda aynı testi bir kez daha çözeceksin. Bu bir sınav değil; bilmediğin soruyu “Bilmiyorum” ile geçebilirsin.</p>
+  <label for="rz"><b>Rumuz kodun</b></label><input id="rz" class="inp" autocomplete="off" placeholder="Öğretmeninin verdiği kod" maxlength="24" value="${esc(P.rumuz)}"><p class="note">Öğretmeninin sana verdiği kişisel bilgiden türetilmeyen katılımcı kodunu kullan. Öğretmenin önceki çalışmayla eşleştirme istiyorsa sana yönerge verecektir. İsim, telefon ya da başka kişisel bilgi girme.</p>
   <b>Sınıfın</b><div class="row">${["9","10","11","12"].map(v=>`<button class="ghost seg ${P.sinif===v?"on":""}" data-s="${v}">${v}</button>`).join("")}</div>
-  <b>Cinsiyetin</b><div class="row">${["Kız","Erkek"].map(v=>`<button class="ghost seg ${P.cins===v?"on":""}" data-c="${v}">${v}</button>`).join("")}</div>
+  <b>Cinsiyetin</b><div class="row">${["Kız","Erkek","Belirtmek istemiyorum"].map(v=>`<button class="ghost seg ${P.cins===v?"on":""}" data-c="${v}">${v}</button>`).join("")}</div>
   <p class="note" id="err" style="color:var(--rose)">${ENDPOINT?"":"Öğretmen notu: veri bağlantısı henüz ayarlanmadı."}</p>
+  <label class="checkline"><input type="checkbox" id="consent"> Gönüllü olarak katılmayı kabul ediyorum. ${demo?"Bu oturum araştırmaya gönderilmez.":"Kodumla birlikte test cevaplarımın araştırma için kaydedileceğini biliyorum."}</label>
   <button class="go" id="g">Teste başla</button></div>`;
   const rz=el.querySelector("#rz");rz.oninput=()=>{P.rumuz=rz.value.trim().toUpperCase()};
   el.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{P.sinif=b.dataset.s;P.rumuz=rz.value.trim().toUpperCase();render()});
   el.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{P.cins=b.dataset.c;P.rumuz=rz.value.trim().toUpperCase();render()});
   el.querySelector("#g").onclick=()=>{P.rumuz=rz.value.trim().toUpperCase();
-   if(!/^[A-ZÇĞİÖŞÜ]{2}[01][0-9][0-9]{2}$/.test(P.rumuz)){el.querySelector("#err").textContent="Rumuz kodu 2 harf + 2 rakam (ay) + 2 rakam (ayakkabı numarası) olmalı. Örnek: AY0338";return}
+   if(!/^[A-ZÇĞİÖŞÜ0-9-]{4,24}$/.test(P.rumuz)){el.querySelector("#err").textContent="Öğretmeninin verdiği 4–24 karakterlik kodu yaz.";return}
+   if(!el.querySelector("#consent").checked){el.querySelector("#err").textContent="Gönüllü katılım kutusunu işaretle veya uygulamadan ayrıl.";return}
    if(!P.sinif||!P.cins){el.querySelector("#err").textContent="Sınıfını ve cinsiyetini seç.";return}
    P.stage="on";P.qi=0;P.t0=Date.now();saveP();render()};
   return;
@@ -316,7 +349,8 @@ function pilotView(){
   return;
  }
  if(P.stage==="end"){
-  el.innerHTML=`<div class="pane"><div class="done"><b>Teşekkürler!</b>Testi ve dört hikâyeyi tamamladın. Cevapların kaydedildi.</div><p class="note">Topladığın değer kartları</p><div class="chips">${S.cards.map(v=>`<span class="chip">${esc(v)}</span>`).join("")}</div></div>`;
+  el.innerHTML=`<div class="pane"><div class="done"><b>Teşekkürler!</b>Testi ve dört hikâyeyi tamamladın. ${demo?"Deneme cevapları gönderilmedi.":"Cevapların bu cihazda kaydedildi. Veri aktarımının alıcı sistemden doğrulanması gerekir."}</div><p class="note">Topladığın değer kartları</p><div class="chips">${S.cards.map(v=>`<span class="chip">${esc(v)}</span>`).join("")}</div>${demo?demoReport():""}<a href="#" class="ghost" style="text-align:center">Hikâyelere dön</a>${demo?'<button class="ghost" id="again">Yeni deneme</button>':""}</div>`;
+  const ag=el.querySelector("#again");if(ag)ag.onclick=()=>{P=newP();S={step:"home",ch:0,i:0,pick:null,hint:false,wrong:[],score:0,done:{},cards:[],notes:{}};saveP();render()};
   flush();return;
  }
 }
@@ -324,33 +358,40 @@ const startPost=()=>{P.stage="son";P.qi=0;P.t0=Date.now();saveP();render()};
 const openCh=k=>{S.ch=k;S.step="story";S.i=0;S.pick=null;S.hint=false;S.wrong=[];render()};
 const nextCh=()=>list().find(k=>!S.done[CH[k].id]);
 
+function corridorView(){
+ el.innerHTML=`<div class="pane"><h2>Rol Model Koridoru</h2><p class="lead">Geçmişten bir bildirimin var! Her istasyon için ayrı bağlantıyı kopyalayıp QR koda dönüştürebilirsin. Bu hikâyeler araştırma verisi toplamaz.</p>${CH.map((c,i)=>`<div class="card source-card"><b>${esc(c.name)}</b><small>${esc(c.era)}</small><button class="ghost" data-link="${i}">Bağlantıyı kopyala</button><a href="#hikaye-${String(i+1).padStart(2,"0")}">Hikâyeyi aç</a></div>`).join("")}<button class="go" id="back-home">Ana ekrana dön</button></div>`;
+ el.querySelector("#back-home").onclick=()=>{S.step="home";render()};
+ el.querySelectorAll("[data-link]").forEach(b=>b.onclick=async()=>{const url=new URL(location.protocol==="file:"?"https://tbial-rehberlik.github.io/Kimin-Hikayesi/":location.href);url.hash="hikaye-"+String(+b.dataset.link+1).padStart(2,"0");try{await navigator.clipboard.writeText(url.href);b.textContent="Kopyalandı"}catch(e){const inp=document.createElement("input");inp.value=url.href;inp.readOnly=true;b.after(inp);inp.select();b.textContent="Bağlantı hazır; kopyalayabilirsin"}});
+}
 function render(){
  const c=CH[S.ch];
+ if(S.step==="corridor")return corridorView();
  if(pilot&&P.stage!=="game")return pilotView();
  if(S.step==="home"){if(pilot&&nextCh()===undefined)return startPost();return home()}
  if(S.step==="story"){
   const bars=c.slides.map((_,k)=>`<i class="${k<=S.i?"on":""}"><b></b></i>`).join("");
-  el.innerHTML=`<div class="scene">${scene(c.scene)}</div><div class="bar">${bars}</div><div class="who"><div class="av">?</div><div><b>gizli_hesap</b><small>${esc(c.era)}</small></div><button class="x" id="close" aria-label="Kapat">×</button></div><div class="story"><p>${esc(c.slides[S.i])}${S.i===0?'<small style="display:block;margin-top:10px;font-size:13px;color:#ffcf3a">Devam etmek için ekrana dokun</small>':""}</p></div><div class="tap"><button id="prev" aria-label="Önceki kart"></button><button id="next" aria-label="Sonraki kart"></button></div>`;
+  el.innerHTML=`<div class="scene">${scene(c.scene)}</div><div class="bar">${bars}</div><div class="who"><div class="av">?</div><div><b>gizli_hesap</b><small>${esc(c.era)} · Temsili anlatım</small></div><button class="x" id="close" aria-label="Kapat">×</button></div><div class="story"><p>${esc(c.slides[S.i])}${S.i===0?'<small style="display:block;margin-top:10px;font-size:13px;color:#ffcf3a">Devam etmek için ekrana dokun</small>':""}</p></div><div class="tap"><button id="tap-prev" aria-label="Önceki kart alanı"></button><button id="tap-next" aria-label="Sonraki kart alanı"></button></div><div class="storynav"><button id="prev" aria-label="Önceki kart">←</button><span class="note" style="align-self:center;color:white">${S.i+1}/${c.slides.length}</span><button id="next" aria-label="Sonraki kart">İleri →</button></div>`;
   el.querySelector("#close").onclick=()=>{S.step="home";render()};
   el.querySelector("#prev").onclick=()=>{if(S.i>0){S.i--;render()}};
   el.querySelector("#next").onclick=()=>{if(S.i<c.slides.length-1)S.i++;else S.step="choice";render()};
+  el.querySelector("#tap-prev").onclick=()=>el.querySelector("#prev").click();el.querySelector("#tap-next").onclick=()=>el.querySelector("#next").click();
   return;
  }
  if(S.step==="choice"){
   const o=c.opts.map((t,k)=>`<button class="opt ${S.pick===k?"sel":""}" data-o="${k}">${esc(t)}</button>`).join("");
-  el.innerHTML=`<div class="pane"><p class="note">${esc(c.era)}</p><h2>${esc(c.q)}</h2><p class="lead">Burada yanlış cevap yok. Hepsi zor bir karar.</p>${o}<button class="go" id="g" ${S.pick===null?"disabled":""}>Gerçekte ne oldu?</button></div>`;
+  el.innerHTML=`<div class="pane"><p class="note">${esc(c.era)}</p><h2>${esc(c.q)}</h2><p class="lead">Bu seçim puanlanmaz. Karar verirken dönemin koşullarını düşün.</p>${o}<button class="go" id="g" ${S.pick===null?"disabled":""}>Gerçekte ne oldu?</button></div>`;
   el.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{S.pick=+b.dataset.o;render()});
   el.querySelector("#g").onclick=()=>{if(S.pick!==null){S.step="reveal";render()}};
   return;
  }
  if(S.step==="reveal"){
-  el.innerHTML=`<div class="pane"><p class="note">Senin kararın</p><div class="card"><p>${esc(c.opts[S.pick])}</p></div><h2>Gerçekte ne oldu?</h2><div class="card"><p>${esc(c.reveal)}</p></div><button class="go" id="g">Peki bu kimin hikâyesi?</button></div>`;
+  el.innerHTML=`<div class="pane"><p class="note">Senin kararın</p><div class="card"><p>${esc(c.opts[S.pick])}</p></div><h2>Gerçekte ne oldu?</h2><p class="note">Aşağıdaki tarihî açıklama, canlandırmadan ayrıdır.</p><div class="card"><p>${esc(c.reveal)}</p></div><button class="go" id="g">Peki bu kimin hikâyesi?</button></div>`;
   el.querySelector("#g").onclick=()=>{S.step="guess";render()};
   return;
  }
  if(S.step==="guess"){
   const o=c.guess.map((t,k)=>`<button class="opt ${S.wrong.includes(k)?"no":""}" data-g="${k}" ${S.wrong.includes(k)?"disabled":""}>${esc(t)}</button>`).join("");
-  el.innerHTML=`<div class="pane"><h2>Kimin hikâyesi?</h2><p class="lead">İlk denemede bilirsen 10, ipucuyla ya da ikinci denemede 5 puan.</p>${o}${S.hint?`<div class="card"><p>İpucu: ${esc(c.hint)}</p></div>`:'<button class="ghost" id="h">İpucu al</button>'}</div>`;
+  el.innerHTML=`<div class="pane"><h2>Kimin hikâyesi?</h2><p class="lead">İlk denemede 10, ipucuyla veya sonraki denemelerde 5 puan.</p>${o}${S.wrong.length?'<p class="feedback" role="status">Bu kişi değil. Dönemi ve olay yerini düşün; tekrar deneyebilirsin.</p>':""}${S.hint?`<div class="card"><p>İpucu: ${esc(c.hint)}</p></div>`:'<button class="ghost" id="h">İpucu al</button>'}</div>`;
   const h=el.querySelector("#h");if(h)h.onclick=()=>{S.hint=true;render()};
   el.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{
    const k=+b.dataset.g;
@@ -363,18 +404,18 @@ function render(){
  }
  if(S.step==="profile"){
   const ch=c.cards.map(v=>`<span class="chip">${esc(v)}</span>`).join("");
-  el.innerHTML=`<div class="pane"><div class="prof"><div class="ring">${esc(c.init)}</div><div><h2>${esc(c.name)}</h2><small>${esc(c.years)}</small></div></div><div class="card"><b>Neden önemli?</b><ul class="why">${c.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div><p class="note">Kazandığın değer kartları</p><div class="chips">${ch}</div><label for="ref-${c.id}"><b>Bu değerleri bugün kimde görüyorsun?</b></label><textarea id="ref-${c.id}" placeholder="Örnek aldığın biri olabilir: sporcu, sanatçı, öğretmen, ailenden biri…">${esc(S.notes[c.id]||"")}</textarea><button class="go" id="g">${pilot?(nextCh()!==undefined?"Sonraki hikâye":"Son teste geç"):"Diğer hikâyelere dön"}</button></div>`;
-  const ta=el.querySelector("textarea");ta.oninput=()=>{S.notes[c.id]=ta.value;save()};
+  el.innerHTML=`<div class="pane"><div class="prof"><div class="ring">${esc(c.init)}</div><div><h2>${esc(c.name)}</h2><small>${esc(c.years)}</small></div></div><div class="profile-scene" aria-label="Temsili tarihî sahne">${scene(c.scene)}</div><div class="card"><b>Neden önemli?</b><ul class="why">${c.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div><details class="evidence"><summary>Tarihî kanıtları incele</summary><p><b>Kaynaklarla desteklenen bilgi</b></p><p>${esc(EVIDENCE[c.id].fact)}</p><p><b>Canlandırma ve belirsizlik</b></p><p>${esc(EVIDENCE[c.id].limit)}</p><p><b>Başvurulan kaynaklar</b></p><ul>${EVIDENCE[c.id].sources.map(([title,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a></li>`).join("")}</ul><p><b>Tarihsel düşünme sorusu</b><br>${esc(EVIDENCE[c.id].question)}</p></details><p class="note">Kazandığın değer kartları</p><div class="chips">${ch}</div><label for="ref-${c.id}"><b>Bu değerleri bugün kimde görüyorsun?</b></label>${pilot?'<p class="note">Bu düşünce alanı pilot verisine gönderilmez; isim yazmana gerek yok.</p>':""}<textarea id="ref-${c.id}" placeholder="Bir kişiyi ismini yazmadan anlatabilirsin…" maxlength="300">${esc(S.notes[c.id]||"")}</textarea><button class="go" id="g">${pilot?(nextCh()!==undefined?"Sonraki hikâye":"Son teste geç"):"Diğer hikâyelere dön"}</button></div>`;
+  const ta=el.querySelector("textarea");ta.oninput=()=>{if(!pilot){S.notes[c.id]=ta.value;save()}};
   el.querySelector("#g").onclick=()=>{const nx=pilot?nextCh():undefined;if(nx!==undefined)openCh(nx);else if(pilot)startPost();else{S.step="home";render()}};
  }
 }
-window.addEventListener("hashchange",()=>{if(location.hash==="#pilot-sifirla"){location.reload();return}pilot=location.hash==="#pilot";S={step:"home",ch:0,i:0,pick:null,hint:false,wrong:[],score:0,done:{},cards:[],notes:{}};load();render()});
+window.addEventListener("hashchange",()=>{if(location.hash==="#pilot-sifirla"){location.reload();return}if((location.hash==="#pilot-deneme"||location.protocol==="file:")!==demo){location.reload();return}pilot=["#pilot","#pilot-deneme"].includes(location.hash);S={step:"home",ch:0,i:0,pick:null,hint:false,wrong:[],score:0,done:{},cards:[],notes:{}};load();const k=corridorIndex();if(!pilot&&k!==null){openCh(k);return}render()});
 document.addEventListener("keydown",e=>{
  if(S.step!=="story")return;
  if(e.key==="ArrowRight")el.querySelector("#next")?.click();
  if(e.key==="ArrowLeft")el.querySelector("#prev")?.click();
 });
-const start=d=>{load();if(d&&d.step)Object.assign(S,d);if(pilot){flush();if(P.stage==="game"){const nx=nextCh();if(nx!==undefined){openCh(nx);return}return startPost()}}render()};
+const start=d=>{load();if(d&&d.step)Object.assign(S,d);const k=corridorIndex();if(!pilot&&k!==null){openCh(k);return}if(pilot){flush();if(P.stage==="game"){const nx=nextCh();if(nx!==undefined){openCh(nx);return}return startPost()}}render()};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
